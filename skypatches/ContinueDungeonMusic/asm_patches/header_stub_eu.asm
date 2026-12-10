@@ -11,6 +11,7 @@
 .definelabel GetPerformanceFlagWithChecks, 0x204CDCC
 .definelabel IsDungeonEndReasonFailure, 0x22ED8F4
 .definelabel StopBgmCommand, 0x2017F84
+.definelabel GetLeader, 0x22E9F30
 
 ; Functions currently undocumented in pmdsky-debug
 .definelabel StopBgm2Command, 0x20181B4
