@@ -1,5 +1,5 @@
 .orga 0x311E8
-.area 0x70
+.area 0x80; // I added 3 instructions, dunno how close this actually is.
     ; Brain was not braining while writing this, so uhh five billion comments lmao.
     ; Different possible cases.
     ; # = case number
@@ -17,7 +17,10 @@
     ; 8  1  1  1 => music continues
     TryFadeOutDungeonSound:
         push {r0,r4,r5,lr}
-        bl   GetLeaderActionId
+        bl GetLeader
+        cmp r0, #0x0
+        moveq r0, #0x2C; // The heavy is dead! Do not try to read their action!
+        blne   GetLeaderActionId
         subs r0,r0,#0x2B ; ACTION_QUICKSAVE
         beq  PostEval
 
